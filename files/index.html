@@ -432,7 +432,7 @@ function home(){
       <button class="plot" data-act="open" data-id="${p.id}"><div class="ptitle">${esc(p.title)}</div>
       <div class="pmeta"><span class="status">${esc(p.status)}</span><span>${p.chars.length} キャラ</span>
       <span>${p.places.length} 拠点</span><span>${p.chapters.reduce((a,c)=>a+c.cards.length,0)} カード</span></div></button>`).join("")}</div>`
-    :`<div class="empty">まだプロットがありません。<br>右下の「プロットを作る」から始めます。</div>`}
+    :`<div class="empty">まだプロットがありません。<br>右下の「プロットを作る」から始めます。${inF?`<br>作ってある作品は、その作品の「06 全体設定」→「フォルダ」からここに移せます。`:""}</div>`}
     <p class="note">最後の書き出し：${pretty(state.lastExport)}</p>
   </div>
   <div class="fabs">${inF?"":`<button class="fab sub" data-act="importjson">作品を読み込む</button>
@@ -490,6 +490,9 @@ function pane(p){
           <textarea class="in" data-act="memo" placeholder="ジャンルやあらすじではなく、この作品だけのウリを一言で。">${esc(p.memo)}</textarea></div>
         <div class="item"><label class="q">執筆状況</label><div style="padding-top:6px">
           ${["アイデア","準備中","執筆中","完成"].map(s=>`<button class="chip ${p.status===s?"on":""}" data-act="status" data-v="${s}">${s}</button>`).join("")}</div></div>
+        <div class="item"><label class="q">フォルダ</label><div style="padding-top:6px">
+          ${[{id:"",name:"フォルダなし"},...state.folders].map(f=>`<button class="chip ${(p.folderId||"")===f.id?"on":""}" data-act="setfolder" data-v="${f.id}">${esc(f.name)}</button>`).join("")}
+          ${state.folders.length?"":`<span class="mini">フォルダはホーム画面の「フォルダを作る」から作れます。</span>`}</div></div>
         <div class="item"><label class="q">タグ</label><div style="padding-top:6px">${tagChips(p,p,"plot")}</div></div>
       </div></div>
       <div class="linkbox" style="margin-top:14px"><div class="lh">バックアップ</div>
@@ -977,6 +980,7 @@ document.addEventListener("click",e=>{
     }
     case "kind": plc(p,view.entityId).kind=el.dataset.v; break;
     case "status": p.status=el.dataset.v; break;
+    case "setfolder": p.folderId=el.dataset.v||null; view.keepScroll=true; break;
     case "tag":{
       const t=el.dataset.v,k=el.dataset.kind;
       const o=k==="plot"?p:(k==="char"?chr(p,view.entityId):plc(p,view.entityId));
