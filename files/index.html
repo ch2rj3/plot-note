@@ -849,14 +849,15 @@ const mImportTpl=()=>{
 const mExport=()=>{
   const p=view.plotId?P():null;
   return wrapM(`<h2>書き出す</h2><p class="lead">ファイル名には日時が入ります。上書きの心配はありません。</p>
-  ${p?`<button class="opt" data-act="doexport" data-v="all"><div><div class="ot">この作品すべて（テキスト）</div>
-    <div class="od">プロット・世界観・拠点・キャラ・テーマをまとめて。空欄は省きます。</div></div></button>
-  <button class="opt" data-act="doexport" data-v="tab"><div><div class="ot">今のタブだけ（テキスト）</div>
-    <div class="od">${TABS[view.tab]}の内容だけ。</div></div></button>
-  <button class="opt" data-act="doexport" data-v="json1"><div><div class="ot">この作品だけ（JSON）</div>
-    <div class="od">「${esc(p.title)}」だけを持ち出せます。別の端末で読み込めば、この作品が丸ごと入ります。</div></div></button>`:""}
-  <button class="opt" data-act="doexport" data-v="json"><div><div class="ot">まるごとバックアップ（JSON）</div>
-    <div class="od">${state.plots.length}作品ぶんのデータ全部。端末を移す時や、保存しておく用。</div></div></button>
+  <p style="font-size:12px;color:var(--muted);margin:16px 0 6px;letter-spacing:.04em">作品データ（JSON）— スマホや別のPCに移す・バックアップ用</p>
+  ${p?`<button class="opt" data-act="doexport" data-v="json1"><div><div class="ot">この作品のデータ</div>
+    <div class="od">「${esc(p.title)}」をまるごと。別の端末の「作品を読み込む」で読み込めます。</div></div></button>`:""}
+  <button class="opt" data-act="doexport" data-v="json"><div><div class="ot">全作品のデータ</div>
+    <div class="od">${state.plots.length}作品ぶん全部。端末を丸ごと移す時や、保存しておく用。</div></div></button>
+  ${p?`<p style="font-size:12px;color:var(--muted);margin:16px 0 6px;letter-spacing:.04em">テキストでダウンロード — 読む用・原稿に貼る用（読み込みには使えません）</p>
+  <button class="opt" data-act="doexport" data-v="all"><div><div class="ot">この作品をテキストでダウンロード</div>
+    <div class="od">プロット・世界観・拠点・キャラ・テーマ。空欄は省きます。</div></div></button>
+  <button class="opt" data-act="doexport" data-v="tab"><div><div class="ot">${TABS[view.tab]}だけテキストでダウンロード</div></div></button>`:""}
   <div class="acts"><button class="btn ghost" data-act="importjson">読み込む</button>
     <button class="btn ghost" data-act="closemodal">閉じる</button></div>`);
 };
