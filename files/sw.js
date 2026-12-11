@@ -1,7 +1,7 @@
 /* プロット帳をオフラインで使うための仕組み。
    アプリを更新したら、下の V の数字を1つ上げてから差し替える。
    そうすると次に開いた時に新しい版が読み込まれる。 */
-const V = "plot-note-v4";
+const V = "plot-note-v5";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
